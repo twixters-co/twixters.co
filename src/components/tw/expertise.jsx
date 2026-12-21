@@ -426,12 +426,12 @@ export function Expertise() {
             className="hidden lg:block absolute left-1/2 top-0 bottom-2 -translate-x-1/2 w-px bg-neutral-300/60 pointer-events-none"
           />
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 xl:gap-24 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-10 xl:gap-16 2xl:gap-24 items-center">
             {/* ────────────────────────────────────────────────
                 LEFT SERVICE AREA: 01 Branding Ecosystem
                 Composition: [Text & List (Left)]  [Image Stack (Right side on mobile, tab, and desktop)]
                 ──────────────────────────────────────────────── */}
-            <div className="grid grid-cols-[1fr_auto] gap-x-2.5 sm:gap-x-6 lg:gap-x-8 xl:gap-x-12 gap-y-8 items-center">
+            <div className="grid grid-cols-[1fr_auto] gap-x-2.5 sm:gap-x-6 lg:gap-x-4 xl:gap-x-6 2xl:gap-x-10 gap-y-8 items-center">
               {/* Title + Service List Column (Outer Left) */}
               <div className="select-none flex flex-col max-w-[340px] min-w-0">
                 {/* Badge */}
@@ -445,7 +445,7 @@ export function Expertise() {
                 {/* Headline */}
                 <h3
                   className="tw-display font-medium text-ink leading-[1.0] tracking-[-0.035em] mb-4 sm:mb-7 lg:mb-10"
-                  style={{ fontSize: "clamp(1.65rem, 3.0vw, 3.2rem)" }}
+                  style={{ fontSize: "clamp(1.65rem, 2.65vw, 3.05rem)" }}
                 >
                   Branding<br />Ecosystem
                 </h3>
@@ -472,7 +472,7 @@ export function Expertise() {
                           style={{ opacity: isActive ? 1 : 0 }}
                         />
                         <span
-                          className="tracking-[-0.018em] transition-all duration-300 whitespace-nowrap"
+                          className="min-w-0 leading-[1.24] tracking-[-0.018em] transition-all duration-300 sm:whitespace-nowrap lg:whitespace-normal 2xl:whitespace-nowrap"
                           style={{
                             fontFamily: "var(--font-sans)",
                             fontSize: "clamp(0.82rem, 1.15vw, 1.12rem)",
@@ -515,12 +515,12 @@ export function Expertise() {
                   if (resumeTimeoutLeftRef.current) clearTimeout(resumeTimeoutLeftRef.current);
                   resumeTimeoutLeftRef.current = setTimeout(() => setIsPausedLeft(false), 4500);
                 }}
-                className="flex justify-end py-1 lg:py-0 overflow-visible lg:pr-4 xl:pr-8 cursor-pointer shrink-0"
+                className="flex justify-end py-1 lg:py-0 overflow-visible lg:pr-1 xl:pr-2 2xl:pr-6 cursor-pointer shrink-0"
               >
-                <div className="relative w-[150px] min-[400px]:w-[170px] min-[450px]:w-[195px] sm:w-[240px] md:w-[260px] xl:w-[300px] h-[210px] min-[400px]:h-[230px] min-[450px]:h-[255px] sm:h-[285px] md:h-[295px] xl:h-[320px] flex items-center justify-center select-none">
+                <div className="relative w-[150px] min-[400px]:w-[170px] min-[450px]:w-[195px] sm:w-[240px] md:w-[260px] lg:w-[205px] xl:w-[260px] 2xl:w-[300px] h-[210px] min-[400px]:h-[230px] min-[450px]:h-[255px] sm:h-[285px] md:h-[295px] lg:h-[245px] xl:h-[295px] 2xl:h-[320px] flex items-center justify-center select-none">
                   <div
                     ref={leftDeckRef}
-                    className="relative w-[260px] sm:w-[280px] xl:w-[300px] h-[270px] sm:h-[295px] xl:h-[320px] flex items-center justify-center select-none will-change-transform cursor-pointer scale-[0.58] min-[400px]:scale-[0.66] min-[450px]:scale-[0.74] sm:scale-[0.88] md:scale-100 lg:scale-100 origin-center"
+                    className="relative w-[260px] sm:w-[280px] xl:w-[300px] h-[270px] sm:h-[295px] xl:h-[320px] flex items-center justify-center select-none will-change-transform cursor-pointer scale-[0.58] min-[400px]:scale-[0.66] min-[450px]:scale-[0.74] sm:scale-[0.88] md:scale-100 lg:scale-[0.76] xl:scale-[0.9] 2xl:scale-100 origin-center"
                     style={{ perspective: "1400px" }}
                   >
                   {/* Card 0: Brand Strategy */}
@@ -742,7 +742,7 @@ export function Expertise() {
                 RIGHT SERVICE AREA: 02 Advertising Campaigns
                 Composition: [Text & List (Left)]  [Image Stack (Right side on mobile, tab, and desktop)]
                 ──────────────────────────────────────────────── */}
-            <div className="grid grid-cols-[1fr_auto] gap-x-2.5 sm:gap-x-6 lg:gap-x-8 xl:gap-x-12 gap-y-8 items-center">
+            <div className="grid grid-cols-[1fr_auto] gap-x-2.5 sm:gap-x-6 lg:gap-x-4 xl:gap-x-6 2xl:gap-x-10 gap-y-8 items-center">
               {/* Title + Service List Column */}
               <div className="select-none flex flex-col max-w-[340px] min-w-0">
                 {/* Badge */}
@@ -756,7 +756,7 @@ export function Expertise() {
                 {/* Headline */}
                 <h3
                   className="tw-display font-medium text-ink leading-[1.0] tracking-[-0.035em] mb-4 sm:mb-7 lg:mb-10"
-                  style={{ fontSize: "clamp(1.65rem, 3.0vw, 3.2rem)" }}
+                  style={{ fontSize: "clamp(1.65rem, 2.65vw, 3.05rem)" }}
                 >
                   Advertising<br />Campaigns
                 </h3>
@@ -783,7 +783,7 @@ export function Expertise() {
                           style={{ opacity: isActive ? 1 : 0 }}
                         />
                         <span
-                          className="tracking-[-0.018em] transition-all duration-300 whitespace-nowrap"
+                          className="min-w-0 leading-[1.24] tracking-[-0.018em] transition-all duration-300 sm:whitespace-nowrap lg:whitespace-normal 2xl:whitespace-nowrap"
                           style={{
                             fontFamily: "var(--font-sans)",
                             fontSize: "clamp(0.82rem, 1.15vw, 1.12rem)",
@@ -826,12 +826,12 @@ export function Expertise() {
                   if (resumeTimeoutRightRef.current) clearTimeout(resumeTimeoutRightRef.current);
                   resumeTimeoutRightRef.current = setTimeout(() => setIsPausedRight(false), 4500);
                 }}
-                className="flex justify-end py-1 lg:py-0 overflow-visible lg:pr-4 xl:pr-8 cursor-pointer shrink-0"
+                className="flex justify-end py-1 lg:py-0 overflow-visible lg:pr-1 xl:pr-2 2xl:pr-6 cursor-pointer shrink-0"
               >
-                <div className="relative w-[150px] min-[400px]:w-[170px] min-[450px]:w-[195px] sm:w-[240px] md:w-[260px] xl:w-[300px] h-[210px] min-[400px]:h-[230px] min-[450px]:h-[255px] sm:h-[285px] md:h-[295px] xl:h-[320px] flex items-center justify-center select-none">
+                <div className="relative w-[150px] min-[400px]:w-[170px] min-[450px]:w-[195px] sm:w-[240px] md:w-[260px] lg:w-[205px] xl:w-[260px] 2xl:w-[300px] h-[210px] min-[400px]:h-[230px] min-[450px]:h-[255px] sm:h-[285px] md:h-[295px] lg:h-[245px] xl:h-[295px] 2xl:h-[320px] flex items-center justify-center select-none">
                   <div
                     ref={rightDeckRef}
-                    className="relative w-[260px] sm:w-[280px] xl:w-[300px] h-[270px] sm:h-[295px] xl:h-[320px] flex items-center justify-center select-none will-change-transform cursor-pointer scale-[0.58] min-[400px]:scale-[0.66] min-[450px]:scale-[0.74] sm:scale-[0.88] md:scale-100 lg:scale-100 origin-center"
+                    className="relative w-[260px] sm:w-[280px] xl:w-[300px] h-[270px] sm:h-[295px] xl:h-[320px] flex items-center justify-center select-none will-change-transform cursor-pointer scale-[0.58] min-[400px]:scale-[0.66] min-[450px]:scale-[0.74] sm:scale-[0.88] md:scale-100 lg:scale-[0.76] xl:scale-[0.9] 2xl:scale-100 origin-center"
                     style={{ perspective: "1400px" }}
                   >
                   {/* Card 0: Campaign Strategy */}
