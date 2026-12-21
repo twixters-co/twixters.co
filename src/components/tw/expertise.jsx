@@ -1747,7 +1747,7 @@ export function Expertise() {
               services={DIGITAL_MARKETING_SERVICES}
               cards={DIGITAL_MARKETING_CARDS}
               side="left"
-              initialActive={2}
+              initialActive={3}
               sectionVisibleRef={isVisibleRef}
               delay={0}
             />
@@ -1758,7 +1758,7 @@ export function Expertise() {
               services={CREATIVE_PRODUCTION_SERVICES}
               cards={CREATIVE_PRODUCTION_CARDS}
               side="right"
-              initialActive={2}
+              initialActive={3}
               sectionVisibleRef={isVisibleRef}
               delay={80}
             />
