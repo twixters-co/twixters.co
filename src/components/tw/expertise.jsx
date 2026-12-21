@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { assetUrl } from "../../utils/asset";
+import { Reveal } from "./reveal";
 
 const BRANDING_SERVICES = [
   "Brand Strategy",
@@ -20,6 +21,78 @@ const ADVERTISING_SERVICES = [
   "Social Media Creatives",
   "Festival & Event Promotions",
 ];
+
+const ADDITIONAL_SERVICE_CATEGORIES = [
+  {
+    number: "03",
+    id: "digital-marketing-heading",
+    titleLines: ["Digital Marketing", "& Social Media"],
+    services: [
+      "Social media strategy, planning and account management.",
+      "Content calendars, publishing and community engagement.",
+      "Meta Ads — Facebook and Instagram.",
+      "Google Ads — Search, Display and YouTube.",
+      "LinkedIn Ads and emerging ChatGPT / OpenAI advertising opportunities, subject to platform availability.",
+    ],
+  },
+  {
+    number: "04",
+    id: "creative-production-heading",
+    titleLines: ["Creative Production", "& Content Studio"],
+    services: [
+      "Product, brand and commercial photoshoots.",
+      "AI-generated product and campaign shoots.",
+      "Videography and promotional video production.",
+      "Video editing, reels and short-form content.",
+      "Motion graphics and creative adaptations.",
+    ],
+  },
+];
+
+function EditorialServiceCategory({ category, delay = 0 }) {
+  return (
+    <Reveal as="article" aria-labelledby={category.id} delay={delay} className="min-w-0 flex flex-col">
+      {/* Category index badge matching 01/02 editorial rhythm */}
+      <div className="mb-2 flex items-center gap-3 sm:mb-2.5">
+        <span className="font-mono text-[12px] tracking-widest text-ink-muted uppercase tabular-nums">
+          {category.number}
+        </span>
+        <div aria-hidden="true" className="h-px w-8 bg-neutral-300/80" />
+      </div>
+
+      {/* Category heading */}
+      <h3
+        id={category.id}
+        className="tw-display mb-4 font-medium leading-[1.04] tracking-[-0.035em] text-ink sm:mb-5 lg:mb-6"
+        style={{ fontSize: "clamp(1.5rem, 2.5vw, 2.65rem)" }}
+      >
+        {category.titleLines[0]}
+        <br />
+        {category.titleLines[1]}
+      </h3>
+
+      {/* Editorial ruled service lines */}
+      <ul aria-labelledby={category.id} className="flex flex-col">
+        {category.services.map((service, i) => (
+          <li
+            key={service}
+            className="grid grid-cols-[1.5rem_1fr] items-baseline gap-x-3 border-t border-neutral-300/60 py-3 transition-colors duration-200 last:border-b hover:border-neutral-400/80 sm:py-3.5"
+          >
+            <span
+              aria-hidden="true"
+              className="font-mono text-[11px] tracking-[0.04em] text-ink-muted tabular-nums"
+            >
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <span className="min-w-0 break-words font-sans text-[14.5px] leading-[1.45] tracking-[-0.012em] text-[#222222] transition-colors duration-200 hover:text-ink sm:text-[15.5px] lg:text-[15px] xl:text-[16px]">
+              {service}
+            </span>
+          </li>
+        ))}
+      </ul>
+    </Reveal>
+  );
+}
 
 export function Expertise() {
   const sectionRef = useRef(null);
@@ -979,6 +1052,19 @@ export function Expertise() {
             </div>
           </div>
         </div>
+
+          {/* Subtle horizontal editorial rule separating 01–02 and 03–04 */}
+          <div
+            aria-hidden="true"
+            className="my-9 h-px w-full bg-neutral-300/60 sm:my-11 lg:my-12"
+          />
+
+          {/* ─── 2B. EXPANDED SERVICE CATEGORIES: 03 & 04 ─── */}
+          <div className="grid grid-cols-1 items-start gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-10 xl:gap-16 2xl:gap-24">
+            {ADDITIONAL_SERVICE_CATEGORIES.map((category, i) => (
+              <EditorialServiceCategory key={category.number} category={category} delay={i * 80} />
+            ))}
+          </div>
         </div>
 
         {/* ─── 3. FOOTER ROW: Minimalist Mouse Scroll Indicator ─── */}
