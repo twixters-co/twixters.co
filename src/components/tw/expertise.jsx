@@ -544,7 +544,7 @@ function EditorialDeckBlock({
         <h3
           id={id}
           className="tw-display mb-4 font-medium leading-[1.0] tracking-[-0.035em] text-ink sm:mb-7 lg:mb-6 xl:mb-10"
-          style={{ fontSize: "clamp(1.65rem, 2.35vw, 2.95rem)" }}
+          style={{ fontSize: "clamp(1.65rem, 2.65vw, 3.05rem)" }}
         >
           {titleLines[0]}
           <br />
@@ -571,26 +571,26 @@ function EditorialDeckBlock({
                   {/* Bullet dot matching 01 & 02 */}
                   <span
                     aria-hidden="true"
-                    className="mt-[0.5em] size-1.5 shrink-0 rounded-full bg-ink transition-opacity duration-200"
+                    className="mt-[0.46em] size-1.5 shrink-0 rounded-full bg-ink transition-opacity duration-200"
                     style={{ opacity: isActive ? 1 : 0 }}
                   />
                   <span className="grid min-w-0 flex-1">
                     <span
                       aria-hidden="true"
-                      className="invisible col-start-1 row-start-1 break-words leading-[1.28] tracking-[-0.018em]"
+                      className="invisible col-start-1 row-start-1 break-words leading-[1.24] tracking-[-0.018em]"
                       style={{
                         fontFamily: "var(--font-sans)",
-                        fontSize: "clamp(0.84rem, 1.05vw, 1.04rem)",
+                        fontSize: "clamp(0.82rem, 1.15vw, 1.12rem)",
                         fontWeight: 550,
                       }}
                     >
                       {service}
                     </span>
                     <span
-                      className="col-start-1 row-start-1 min-w-0 break-words leading-[1.28] tracking-[-0.018em] transition-all duration-300"
+                      className="col-start-1 row-start-1 min-w-0 break-words leading-[1.24] tracking-[-0.018em] transition-all duration-300"
                       style={{
                         fontFamily: "var(--font-sans)",
-                        fontSize: "clamp(0.84rem, 1.05vw, 1.04rem)",
+                        fontSize: "clamp(0.82rem, 1.15vw, 1.12rem)",
                         fontWeight: isActive ? 550 : 400,
                         color: isActive ? "#111111" : "#444444",
                       }}
