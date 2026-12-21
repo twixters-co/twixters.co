@@ -259,6 +259,187 @@ const DIGITAL_MARKETING_CARDS = [
 ];
 
 
+const CREATIVE_PRODUCTION_CARDS = [
+  {
+    key: "photoshoots",
+    className: "relative overflow-hidden border border-black/[0.08] bg-[#141416]",
+    render: () => (
+      <>
+        <img
+          src={assetUrl("/assets/work-5.jpg")}
+          alt="Product and commercial photoshoot preview"
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 size-full object-cover grayscale contrast-115"
+        />
+        <div className="relative z-10 flex size-full flex-col justify-between bg-gradient-to-b from-black/45 via-transparent to-black/60 p-4">
+          <div className="flex justify-between items-center">
+            <span className="text-[7.5px] font-mono tracking-[0.24em] text-white/85 uppercase">STILLS</span>
+            <span className="text-[7.5px] font-mono tracking-[0.2em] text-white/85">01</span>
+          </div>
+          <div>
+            <span className="text-[8px] font-mono tracking-[0.22em] text-white/90 uppercase block">
+              Commercial Shoot
+            </span>
+          </div>
+        </div>
+      </>
+    ),
+  },
+  {
+    key: "ai-shoots",
+    className: "bg-[#161619] p-4 border border-white/[0.08]",
+    render: () => (
+      <>
+        <div className="flex justify-between items-center opacity-45">
+          <span className="text-[7.5px] font-mono tracking-[0.24em] text-white uppercase">AI STUDIO</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-white">02</span>
+        </div>
+        <div className="my-auto flex flex-col gap-2.5">
+          <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-[8px] border border-white/15">
+            <img
+              src={assetUrl("/assets/case-cognito.jpg")}
+              alt="AI-generated campaign shoot preview"
+              loading="lazy"
+              decoding="async"
+              className="size-full object-cover grayscale contrast-110"
+            />
+          </div>
+          <span className="text-center text-[11px] font-medium text-white/85 tracking-tight">
+            Concept to Campaign
+          </span>
+        </div>
+        <div className="text-center opacity-40">
+          <span className="text-[6.5px] font-mono tracking-[0.24em] text-white uppercase">AI Art Direction</span>
+        </div>
+      </>
+    ),
+  },
+  {
+    key: "videography",
+    className: "bg-[#141416] p-4 border border-white/[0.08]",
+    render: () => (
+      <>
+        <div className="flex justify-between items-center opacity-50">
+          <span className="text-[7.5px] font-mono tracking-[0.24em] text-white uppercase">PRODUCTION</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-white">03</span>
+        </div>
+        <div className="my-auto flex flex-col gap-2.5">
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[7px] border border-white/15">
+            <img
+              src={assetUrl("/assets/case-saathh.jpg")}
+              alt="Videography and promotional film preview"
+              loading="lazy"
+              decoding="async"
+              className="size-full object-cover grayscale contrast-125 brightness-90"
+            />
+            {/* Minimal viewfinder frame corners */}
+            <div aria-hidden="true" className="absolute inset-2 pointer-events-none">
+              <span className="absolute top-0 left-0 h-2.5 w-2.5 border-t border-l border-white/80" />
+              <span className="absolute top-0 right-0 h-2.5 w-2.5 border-t border-r border-white/80" />
+              <span className="absolute bottom-0 left-0 h-2.5 w-2.5 border-b border-l border-white/80" />
+              <span className="absolute bottom-0 right-0 h-2.5 w-2.5 border-b border-r border-white/80" />
+            </div>
+          </div>
+          <div className="flex items-center justify-between text-[7px] font-mono text-white/55 tracking-[0.18em]">
+            <span>REC</span>
+            <span>24FPS · FILM</span>
+          </div>
+          <div className="h-1 w-full rounded-full bg-white/10 overflow-hidden" aria-hidden="true">
+            <div className="h-full w-2/3 rounded-full bg-white/60" />
+          </div>
+        </div>
+        <div className="text-center opacity-40">
+          <span className="text-[6.5px] font-mono tracking-[0.24em] text-white uppercase">Promotional Video</span>
+        </div>
+      </>
+    ),
+  },
+  {
+    key: "short-form",
+    className: "bg-[#fbf9f5] p-4.5 border border-black/[0.07]",
+    render: () => (
+      <>
+        <div className="flex justify-between items-center opacity-45">
+          <span className="text-[7.5px] font-mono tracking-[0.24em] text-neutral-800 uppercase">EDITING</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-neutral-800">04</span>
+        </div>
+        <div className="my-auto flex flex-col gap-2.5">
+          <div className="grid grid-cols-3 gap-1.5" aria-hidden="true">
+            <div className="aspect-[9/15] rounded-[4px] overflow-hidden border border-black/10 bg-neutral-200">
+              <img
+                src={assetUrl("/assets/portfolio-b1-m.webp")}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="size-full object-cover grayscale"
+              />
+            </div>
+            <div className="aspect-[9/15] rounded-[4px] bg-[#141416] flex items-center justify-center">
+              <span className="text-[7px] font-mono tracking-[0.14em] text-white/80">9:16</span>
+            </div>
+            <div className="aspect-[9/15] rounded-[4px] overflow-hidden border border-black/10 bg-neutral-200">
+              <img
+                src={assetUrl("/assets/work-4.jpg")}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="size-full object-cover grayscale"
+              />
+            </div>
+          </div>
+          <div className="space-y-1" aria-hidden="true">
+            <div className="h-1 w-full rounded-full bg-neutral-200">
+              <div className="h-full w-1/2 rounded-full bg-neutral-900" />
+            </div>
+            <div className="h-1 w-4/5 rounded-full bg-neutral-300" />
+          </div>
+          <span className="text-center text-[10.5px] font-medium text-neutral-800 tracking-tight">
+            Reels &amp; Short-Form Cuts
+          </span>
+        </div>
+        <div className="text-center opacity-40">
+          <span className="text-[6.5px] font-mono tracking-[0.24em] text-neutral-800 uppercase">Pacing &amp; Storytelling</span>
+        </div>
+      </>
+    ),
+  },
+  {
+    key: "motion-graphics",
+    className: "bg-[#f7f5f0] p-5 border border-black/[0.07]",
+    render: () => (
+      <>
+        <div className="flex justify-between items-center opacity-45">
+          <span className="text-[7.5px] font-mono tracking-[0.24em] text-neutral-800 uppercase">MOTION</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-neutral-800">05</span>
+        </div>
+        <div className="my-auto text-center space-y-2">
+          <span
+            className="block text-[28px] sm:text-[31px] leading-[0.95] text-neutral-900 tracking-[-0.02em]"
+            style={{ fontFamily: "var(--font-serif)", fontStyle: "italic" }}
+          >
+            Frame<br />by Frame.
+          </span>
+          <svg
+            viewBox="0 0 120 26"
+            fill="none"
+            className="mx-auto h-6 w-28 text-neutral-900/75"
+            aria-hidden="true"
+          >
+            <path d="M4 22 C38 22, 42 4, 116 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+            <circle cx="4" cy="22" r="2.2" fill="currentColor" />
+            <circle cx="116" cy="4" r="2.2" fill="currentColor" />
+          </svg>
+        </div>
+        <div className="text-center opacity-40">
+          <span className="text-[6.5px] font-mono tracking-[0.24em] text-neutral-800 uppercase">Creative Adaptations</span>
+        </div>
+      </>
+    ),
+  },
+];
+
+
 const ADDITIONAL_SERVICE_CATEGORIES = [
   {
     number: "03",
