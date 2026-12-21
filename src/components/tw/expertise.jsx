@@ -233,17 +233,12 @@ export function Expertise() {
       }
     };
 
-    // Attach to both inner deck and outer wrapper to catch all scroll events over the card area
-    if (leftEl) leftEl.addEventListener("wheel", onLeftWheel, { passive: false });
+    // Attach to outer wrapper (contains inner deck) to handle scroll events over the card area
     if (leftWrapEl) leftWrapEl.addEventListener("wheel", onLeftWheel, { passive: false });
-
-    if (rightEl) rightEl.addEventListener("wheel", onRightWheel, { passive: false });
     if (rightWrapEl) rightWrapEl.addEventListener("wheel", onRightWheel, { passive: false });
 
     return () => {
-      if (leftEl) leftEl.removeEventListener("wheel", onLeftWheel);
       if (leftWrapEl) leftWrapEl.removeEventListener("wheel", onLeftWheel);
-      if (rightEl) rightEl.removeEventListener("wheel", onRightWheel);
       if (rightWrapEl) rightWrapEl.removeEventListener("wheel", onRightWheel);
     };
   }, []);

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { collage, collageCta } from "../../content/site";
+import { collageCta } from "../../content/site";
 import { Reveal } from "./reveal";
 import { assetUrl } from "../../utils/asset";
 
@@ -124,10 +124,15 @@ export function Collage() {
       return;
     }
 
-    let rafId;
+    let rafId = null;
+    let isVisible = false;
     let smoothY = 0;
 
     const tick = () => {
+      if (!isVisible) {
+        rafId = null;
+        return;
+      }
       if (sectionRef.current && floatRef.current) {
         const rect = sectionRef.current.getBoundingClientRect();
         const vh = window.innerHeight;
@@ -158,8 +163,33 @@ export function Collage() {
       rafId = requestAnimationFrame(tick);
     };
 
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
+    const section = sectionRef.current;
+    if (!section || typeof IntersectionObserver === "undefined") {
+      isVisible = true;
+      rafId = requestAnimationFrame(tick);
+      return () => {
+        if (rafId !== null) cancelAnimationFrame(rafId);
+      };
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible && rafId === null) {
+          rafId = requestAnimationFrame(tick);
+        } else if (!isVisible && rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      },
+      { rootMargin: "100px 0px" }
+    );
+
+    observer.observe(section);
+    return () => {
+      observer.disconnect();
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const railRef = useRef(null);
