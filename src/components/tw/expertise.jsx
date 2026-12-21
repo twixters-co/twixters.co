@@ -107,6 +107,158 @@ function getDeckCardStyle(index, activeIndex, count, side) {
 }
 
 
+const DIGITAL_MARKETING_CARDS = [
+  {
+    key: "social-strategy",
+    className: "bg-[#141416] p-5 border border-white/[0.08]",
+    render: () => (
+      <>
+        <div className="flex justify-between items-center opacity-40">
+          <span className="text-[7.5px] font-mono tracking-[0.24em] text-white uppercase">SOCIAL</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-white">01</span>
+        </div>
+        <div className="my-auto flex flex-col gap-3">
+          <div className="grid grid-cols-3 gap-1.5 opacity-80" aria-hidden="true">
+            <div className="h-7 rounded-[4px] bg-white/10 border border-white/10" />
+            <div className="h-7 rounded-[4px] bg-white/25 border border-white/20" />
+            <div className="h-7 rounded-[4px] bg-white/10 border border-white/10" />
+            <div className="h-7 rounded-[4px] bg-white/15 border border-white/10 col-span-2" />
+            <div className="h-7 rounded-[4px] bg-white/[0.08] border border-white/10" />
+          </div>
+          <span className="text-[12px] sm:text-[13px] font-medium text-white/90 tracking-tight leading-tight">
+            Strategy &amp; Account<br />Management
+          </span>
+        </div>
+        <div className="text-center opacity-40">
+          <span className="text-[6.5px] font-mono tracking-[0.26em] text-white uppercase">Brand Channels</span>
+        </div>
+      </>
+    ),
+  },
+  {
+    key: "content-calendar",
+    className: "bg-[#fbf9f5] p-5 border border-black/[0.07]",
+    render: () => (
+      <>
+        <div className="flex justify-between items-center opacity-45">
+          <span className="text-[7.5px] font-mono tracking-[0.24em] text-neutral-800 uppercase">CALENDAR</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-neutral-800">02</span>
+        </div>
+        <div className="my-auto p-3 rounded-[8px] bg-white border border-neutral-200/80 shadow-xs space-y-2">
+          <div className="grid grid-cols-5 gap-1 text-[6px] font-mono text-neutral-400 text-center" aria-hidden="true">
+            <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span>
+          </div>
+          <div className="grid grid-cols-5 gap-1" aria-hidden="true">
+            {[1, 0, 1, 0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1, 0].map((active, idx) => (
+              <span
+                key={idx}
+                className={`h-3.5 rounded-[3px] ${active ? "bg-neutral-900" : "bg-neutral-100 border border-neutral-200/70"}`}
+              />
+            ))}
+          </div>
+          <span className="block pt-1 text-[8px] font-medium text-neutral-700 tracking-tight">
+            Publishing &amp; Community
+          </span>
+        </div>
+        <div className="text-center opacity-45">
+          <span className="text-[6.5px] font-mono tracking-[0.24em] text-neutral-800 uppercase">Editorial Cadence</span>
+        </div>
+      </>
+    ),
+  },
+  {
+    key: "meta-ads",
+    className: "bg-[#141416] p-3.5 border border-white/[0.08]",
+    render: () => (
+      <>
+        <div className="flex justify-between items-center px-1 opacity-50">
+          <span className="text-[7.5px] font-mono tracking-[0.24em] text-white uppercase">META ADS</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-white">03</span>
+        </div>
+        <div className="my-auto flex flex-col gap-2">
+          <div className="flex items-center gap-1.5 px-0.5" aria-hidden="true">
+            <span className="size-3.5 rounded-full bg-white/80" />
+            <div className="flex-1 h-1.5 rounded-full bg-white/25 max-w-[68px]" />
+            <span className="text-[6px] font-mono tracking-[0.18em] text-white/45 uppercase">AD</span>
+          </div>
+          <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-[8px] border border-white/10">
+            <img
+              src={assetUrl("/assets/work-6.jpg")}
+              alt="Meta campaign creative preview"
+              loading="lazy"
+              decoding="async"
+              className="size-full object-cover grayscale contrast-110"
+            />
+          </div>
+          <div className="flex items-center justify-between px-0.5">
+            <span className="text-[7px] font-mono tracking-[0.18em] text-white/75 uppercase">Facebook &amp; IG</span>
+            <span className="h-1 w-8 rounded-full bg-white/30" aria-hidden="true" />
+          </div>
+        </div>
+        <div className="text-center opacity-40">
+          <span className="text-[6.5px] font-mono tracking-[0.24em] text-white uppercase">Feed · Reels · Stories</span>
+        </div>
+      </>
+    ),
+  },
+  {
+    key: "google-ads",
+    className: "bg-[#f7f5f0] p-4.5 border border-black/[0.07]",
+    render: () => (
+      <>
+        <div className="flex justify-between items-center opacity-45">
+          <span className="text-[7.5px] font-mono tracking-[0.24em] text-neutral-800 uppercase">GOOGLE ADS</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-neutral-800">04</span>
+        </div>
+        <div className="my-auto space-y-2.5">
+          <div className="rounded-[7px] bg-white border border-neutral-200/90 p-2.5 space-y-1.5" aria-hidden="true">
+            <div className="h-1.5 w-10 rounded-full bg-neutral-900" />
+            <div className="h-1 w-full rounded-full bg-neutral-200" />
+            <div className="h-1 w-3/4 rounded-full bg-neutral-200" />
+          </div>
+          <div className="relative aspect-[16/9] rounded-[7px] bg-[#161619] flex items-center justify-center border border-black/10" aria-hidden="true">
+            <div className="w-0 h-0 border-y-[5px] border-y-transparent border-l-[9px] border-l-white/85 ml-0.5" />
+            <span className="absolute bottom-1.5 right-2 text-[6px] font-mono tracking-[0.18em] text-white/50 uppercase">YT</span>
+          </div>
+          <span className="block text-center text-[10.5px] font-medium text-neutral-800 tracking-tight">
+            Search, Display &amp; YouTube
+          </span>
+        </div>
+        <div className="text-center opacity-40">
+          <span className="text-[6.5px] font-mono tracking-[0.24em] text-neutral-800 uppercase">Multi-Format Placement</span>
+        </div>
+      </>
+    ),
+  },
+  {
+    key: "linkedin-openai",
+    className: "bg-[#161619] p-5 border border-white/[0.08]",
+    render: () => (
+      <>
+        <div className="flex justify-between items-center opacity-40">
+          <span className="text-[7.5px] font-mono tracking-[0.24em] text-white uppercase">CHANNELS</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-white">05</span>
+        </div>
+        <div className="my-auto text-center space-y-2">
+          <span
+            className="block text-[26px] sm:text-[30px] leading-[0.95] text-white/90 tracking-[-0.02em]"
+            style={{ fontFamily: "var(--font-serif)", fontStyle: "italic" }}
+          >
+            LinkedIn &amp;<br />OpenAI Ads
+          </span>
+          <span className="inline-block rounded-full border border-white/20 px-2.5 py-0.5 text-[6.5px] font-mono tracking-[0.16em] text-white/60 uppercase">
+            Platform Availability
+          </span>
+        </div>
+        <div className="text-center opacity-40">
+          <span className="text-[6.5px] font-mono tracking-[0.26em] text-white uppercase">Emerging Media</span>
+        </div>
+      </>
+    ),
+  },
+];
+
+
 const ADDITIONAL_SERVICE_CATEGORIES = [
   {
     number: "03",
