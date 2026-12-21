@@ -50,7 +50,7 @@ function LazyProcessVideo({ videoSrc, posterSrc, rotateAngle = 0 }) {
         loop
         muted
         playsInline
-        className="w-full h-full max-h-[120px] sm:max-h-[145px] lg:max-h-[180px] xl:max-h-[195px] scale-[1.12] sm:scale-[1.22] lg:scale-[1.32] object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.18] sm:group-hover:scale-[1.28] lg:group-hover:scale-[1.38] pointer-events-none"
+        className="w-full h-full max-h-[144px] sm:max-h-[145px] lg:max-h-[180px] xl:max-h-[195px] scale-[1.46] sm:scale-[1.59] lg:scale-[1.72] object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-[1.54] sm:group-hover:scale-[1.66] lg:group-hover:scale-[1.79] pointer-events-none"
       />
     </div>
   );
