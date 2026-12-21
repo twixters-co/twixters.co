@@ -97,7 +97,7 @@ export const processSteps = [
     n: "1",
     title: "Brief Us",
     body: "Tell us about your business, goals, and what you need.",
-    video: assetUrl("/assets/01 Brief Us.mov"),
+    video: assetUrl("/assets/brief-us.mp4"),
     poster: assetUrl("/assets/brief-us-poster.webp"),
     rotate: -5.0,
     offsetY: 24
