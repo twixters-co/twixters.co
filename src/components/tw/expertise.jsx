@@ -440,6 +440,221 @@ const CREATIVE_PRODUCTION_CARDS = [
 ];
 
 
+function EditorialDeckBlock({
+  number,
+  id,
+  titleLines,
+  services,
+  cards,
+  side,
+  initialActive,
+  sectionVisibleRef,
+  delay = 0,
+}) {
+  const [active, setActive] = useState(initialActive);
+  const [isPaused, setIsPaused] = useState(false);
+  const deckWrapperRef = useRef(null);
+  const lastWheelRef = useRef(0);
+  const touchStartRef = useRef(0);
+  const resumeTimerRef = useRef(null);
+
+  const pauseTemporarily = useCallback(() => {
+    setIsPaused(true);
+    if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    resumeTimerRef.current = setTimeout(() => setIsPaused(false), 4500);
+  }, []);
+
+  const handleSelect = useCallback(
+    (index) => {
+      setActive(index);
+      pauseTemporarily();
+    },
+    [pauseTemporarily]
+  );
+
+  // Auto-advance deck when visible and motion is allowed
+  useEffect(() => {
+    if (isPaused) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    let interval;
+    const offset = side === "right" ? 1700 : 800;
+    const timeout = setTimeout(() => {
+      interval = setInterval(() => {
+        if (!sectionVisibleRef.current) return;
+        setActive((prev) => (prev + 1) % cards.length);
+      }, 3600);
+    }, offset);
+
+    return () => {
+      clearTimeout(timeout);
+      if (interval) clearInterval(interval);
+    };
+  }, [isPaused, cards.length, side, sectionVisibleRef]);
+
+  useEffect(() => {
+    return () => {
+      if (resumeTimerRef.current) clearTimeout(resumeTimerRef.current);
+    };
+  }, []);
+
+  // Wheel scrolling over the card deck cycles cards without hijacking page scroll elsewhere
+  useEffect(() => {
+    const wrapEl = deckWrapperRef.current;
+    if (!wrapEl) return;
+
+    const onWheel = (e) => {
+      const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (Math.abs(delta) < 2) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      const now = performance.now();
+      if (now - lastWheelRef.current < 180) return;
+      lastWheelRef.current = now;
+
+      pauseTemporarily();
+      setActive((prev) =>
+        delta > 0 ? (prev + 1) % cards.length : (prev - 1 + cards.length) % cards.length
+      );
+    };
+
+    wrapEl.addEventListener("wheel", onWheel, { passive: false });
+    return () => wrapEl.removeEventListener("wheel", onWheel);
+  }, [cards.length, pauseTemporarily]);
+
+  return (
+    <Reveal
+      as="article"
+      aria-labelledby={id}
+      delay={delay}
+      className="grid min-w-0 grid-cols-1 items-center gap-y-8 min-[620px]:grid-cols-[1fr_auto] min-[620px]:gap-x-6 lg:grid-cols-1 lg:gap-y-7 xl:grid-cols-[1fr_auto] xl:gap-x-6 2xl:gap-x-10"
+    >
+      {/* Text & Numbered Service List Column — matches 01 & 02 typography and spacing */}
+      <div className="flex min-w-0 flex-col sm:max-w-[380px] lg:max-w-none xl:max-w-none">
+        <div className="mb-2 flex items-center gap-3 sm:mb-2.5">
+          <span className="font-mono text-[12px] tracking-widest text-ink-muted uppercase tabular-nums">
+            {number}
+          </span>
+          <div aria-hidden="true" className="h-px w-8 bg-neutral-300/80" />
+        </div>
+
+        <h3
+          id={id}
+          className="tw-display mb-4 font-medium leading-[1.0] tracking-[-0.035em] text-ink sm:mb-7 lg:mb-6 xl:mb-10"
+          style={{ fontSize: "clamp(1.65rem, 2.35vw, 2.95rem)" }}
+        >
+          {titleLines[0]}
+          <br />
+          {titleLines[1]}
+        </h3>
+
+        {/* Services with row breathing room, dot indicator & depth-of-field blur matching 01/02 */}
+        <ul aria-labelledby={id} className="flex flex-col gap-2 select-none sm:gap-3 xl:gap-3.5">
+          {services.map((service, i) => {
+            const isActive = i === active;
+            return (
+              <li key={service}>
+                <button
+                  type="button"
+                  aria-pressed={isActive}
+                  onClick={() => handleSelect(i)}
+                  className="group flex w-full cursor-pointer items-start gap-2 py-0.5 text-left transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:gap-3 sm:py-1"
+                  style={{
+                    opacity: isActive ? 1 : 0.35,
+                    filter: isActive ? "blur(0px)" : "blur(1.8px)",
+                    transform: isActive ? "translateX(2px)" : "translateX(0px)",
+                  }}
+                >
+                  {/* Bullet dot matching 01 & 02 */}
+                  <span
+                    aria-hidden="true"
+                    className="mt-[0.5em] size-1.5 shrink-0 rounded-full bg-ink transition-opacity duration-200"
+                    style={{ opacity: isActive ? 1 : 0 }}
+                  />
+                  <span className="grid min-w-0 flex-1">
+                    <span
+                      aria-hidden="true"
+                      className="invisible col-start-1 row-start-1 break-words leading-[1.28] tracking-[-0.018em]"
+                      style={{
+                        fontFamily: "var(--font-sans)",
+                        fontSize: "clamp(0.84rem, 1.05vw, 1.04rem)",
+                        fontWeight: 550,
+                      }}
+                    >
+                      {service}
+                    </span>
+                    <span
+                      className="col-start-1 row-start-1 min-w-0 break-words leading-[1.28] tracking-[-0.018em] transition-all duration-300"
+                      style={{
+                        fontFamily: "var(--font-sans)",
+                        fontSize: "clamp(0.84rem, 1.05vw, 1.04rem)",
+                        fontWeight: isActive ? 550 : 400,
+                        color: isActive ? "#111111" : "#444444",
+                      }}
+                    >
+                      {service}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      {/* Interactive Layered 3D Card Deck Column — matches 01 & 02 proportions and shadows */}
+      <div
+        ref={deckWrapperRef}
+        onClick={() => handleSelect((active + 1) % cards.length)}
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+        onTouchStart={(e) => {
+          touchStartRef.current = e.touches[0].clientX;
+          setIsPaused(true);
+        }}
+        onTouchEnd={(e) => {
+          const diff = touchStartRef.current - e.changedTouches[0].clientX;
+          if (Math.abs(diff) > 25) {
+            setActive((prev) =>
+              diff > 0 ? (prev + 1) % cards.length : (prev - 1 + cards.length) % cards.length
+            );
+          }
+          pauseTemporarily();
+        }}
+        className="flex shrink-0 cursor-pointer justify-center py-1 min-[620px]:justify-end lg:justify-center xl:justify-end xl:pr-2 2xl:pr-6"
+      >
+        <div className="relative flex h-[250px] w-[260px] select-none items-center justify-center sm:h-[285px] sm:w-[240px] md:h-[295px] md:w-[260px] lg:h-[265px] lg:w-[250px] xl:h-[295px] xl:w-[256px] 2xl:h-[320px] 2xl:w-[300px]">
+          <div
+            className="relative flex h-[270px] w-[260px] origin-center scale-[0.82] select-none items-center justify-center will-change-transform sm:h-[295px] sm:w-[280px] sm:scale-[0.86] md:scale-[0.94] lg:scale-[0.86] xl:h-[320px] xl:w-[300px] xl:scale-[0.88] 2xl:scale-100"
+            style={{ perspective: "1400px" }}
+          >
+            {cards.map((card, i) => (
+              <div
+                key={card.key}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleSelect(i);
+                }}
+                style={getDeckCardStyle(i, active, cards.length, side)}
+                className={`absolute flex h-[258px] w-[185px] select-none flex-col justify-between rounded-[15px] sm:h-[282px] sm:w-[205px] xl:h-[308px] xl:w-[225px] ${card.className}`}
+              >
+                {card.render()}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+
 const ADDITIONAL_SERVICE_CATEGORIES = [
   {
     number: "03",
