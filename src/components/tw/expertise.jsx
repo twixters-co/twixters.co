@@ -530,10 +530,10 @@ function EditorialDeckBlock({
       as="article"
       aria-labelledby={id}
       delay={delay}
-      className="grid min-w-0 grid-cols-1 items-center gap-y-8 min-[620px]:grid-cols-[1fr_auto] min-[620px]:gap-x-6 lg:grid-cols-1 lg:gap-y-7 xl:grid-cols-[1fr_auto] xl:gap-x-6 2xl:gap-x-10"
+      className="grid min-w-0 grid-cols-[1fr_auto] items-center gap-x-2.5 gap-y-8 sm:gap-x-6 lg:gap-x-4 xl:gap-x-6 2xl:gap-x-10"
     >
-      {/* Text & Numbered Service List Column — matches 01 & 02 typography and spacing */}
-      <div className="flex min-w-0 flex-col sm:max-w-[380px] lg:max-w-none xl:max-w-none">
+      {/* Text & Service List Column — matches 01 & 02 typography and spacing */}
+      <div className="flex max-w-[340px] min-w-0 flex-col">
         <div className="mb-2 flex items-center gap-3 sm:mb-2.5">
           <span className="font-mono text-[12px] tracking-widest text-ink-muted uppercase tabular-nums">
             {number}
@@ -624,11 +624,11 @@ function EditorialDeckBlock({
           }
           pauseTemporarily();
         }}
-        className="flex shrink-0 cursor-pointer justify-center py-1 min-[620px]:justify-end lg:justify-center xl:justify-end xl:pr-2 2xl:pr-6"
+        className="flex shrink-0 cursor-pointer justify-end overflow-visible py-1 lg:py-0 lg:pr-1 xl:pr-2 2xl:pr-6"
       >
-        <div className="relative flex h-[250px] w-[260px] select-none items-center justify-center sm:h-[285px] sm:w-[240px] md:h-[295px] md:w-[260px] lg:h-[265px] lg:w-[250px] xl:h-[295px] xl:w-[256px] 2xl:h-[320px] 2xl:w-[300px]">
+        <div className="relative flex h-[210px] w-[150px] select-none items-center justify-center min-[400px]:h-[230px] min-[400px]:w-[170px] min-[450px]:h-[255px] min-[450px]:w-[195px] sm:h-[285px] sm:w-[240px] md:h-[295px] md:w-[260px] lg:h-[245px] lg:w-[205px] xl:h-[295px] xl:w-[260px] 2xl:h-[320px] 2xl:w-[300px]">
           <div
-            className="relative flex h-[270px] w-[260px] origin-center scale-[0.82] select-none items-center justify-center will-change-transform sm:h-[295px] sm:w-[280px] sm:scale-[0.86] md:scale-[0.94] lg:scale-[0.86] xl:h-[320px] xl:w-[300px] xl:scale-[0.88] 2xl:scale-100"
+            className="relative flex h-[270px] w-[260px] origin-center scale-[0.58] select-none items-center justify-center will-change-transform min-[400px]:scale-[0.66] min-[450px]:scale-[0.74] sm:h-[295px] sm:w-[280px] sm:scale-[0.88] md:scale-100 lg:scale-[0.76] xl:h-[320px] xl:w-[300px] xl:scale-[0.9] 2xl:scale-100"
             style={{ perspective: "1400px" }}
           >
             {cards.map((card, i) => (
