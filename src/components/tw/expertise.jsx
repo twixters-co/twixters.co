@@ -33,11 +33,13 @@ const DIGITAL_MARKETING_SERVICES = [
 ];
 
 const CREATIVE_PRODUCTION_SERVICES = [
-  "Product, brand and commercial photoshoots.",
-  "AI-generated product and campaign shoots.",
-  "Videography and promotional video production.",
-  "Video editing, reels and short-form content.",
-  "Motion graphics and creative adaptations.",
+  "Product Shoots",
+  "Brand Shoots",
+  "AI Shoots",
+  "Videography",
+  "Video Editing",
+  "Motion Graphics",
+  "Creative Direction",
 ];
 
 // Shared 3-card asymmetric 3D deck transform mirroring Branding (left) & Advertising (right)
@@ -345,9 +347,38 @@ const CREATIVE_PRODUCTION_CARDS = [
           </div>
           <div>
             <span className="text-[8px] font-mono tracking-[0.22em] text-white/90 uppercase block">
-              Commercial Shoot
+              Product Shoots
             </span>
           </div>
+        </div>
+      </>
+    ),
+  },
+  {
+    key: "brand-shoots",
+    className: "bg-[#fbf9f5] p-4 border border-black/[0.07]",
+    render: () => (
+      <>
+        <div className="flex justify-between items-center opacity-45">
+          <span className="text-[7.5px] font-mono tracking-[0.24em] text-neutral-800 uppercase">BRAND SHOOTS</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-neutral-800">02</span>
+        </div>
+        <div className="my-auto flex flex-col gap-2.5">
+          <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-[8px] border border-black/10">
+            <img
+              src={assetUrl("/assets/case-gamla.png")}
+              alt="Brand shoot lookbook preview"
+              loading="lazy"
+              decoding="async"
+              className="size-full object-cover grayscale contrast-110"
+            />
+          </div>
+          <span className="text-center text-[11px] font-medium text-neutral-800 tracking-tight">
+            Editorial Lookbook
+          </span>
+        </div>
+        <div className="text-center opacity-40">
+          <span className="text-[6.5px] font-mono tracking-[0.24em] text-neutral-800 uppercase">Campaign Imagery</span>
         </div>
       </>
     ),
@@ -359,7 +390,7 @@ const CREATIVE_PRODUCTION_CARDS = [
       <>
         <div className="flex justify-between items-center opacity-45">
           <span className="text-[7.5px] font-mono tracking-[0.24em] text-white uppercase">AI STUDIO</span>
-          <span className="text-[7.5px] font-mono tracking-[0.2em] text-white">02</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-white">03</span>
         </div>
         <div className="my-auto flex flex-col gap-2.5">
           <div className="relative aspect-[4/4.2] w-full overflow-hidden rounded-[8px] border border-white/15">
@@ -388,7 +419,7 @@ const CREATIVE_PRODUCTION_CARDS = [
       <>
         <div className="flex justify-between items-center opacity-50">
           <span className="text-[7.5px] font-mono tracking-[0.24em] text-white uppercase">PRODUCTION</span>
-          <span className="text-[7.5px] font-mono tracking-[0.2em] text-white">03</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-white">04</span>
         </div>
         <div className="my-auto flex flex-col gap-2.5">
           <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[7px] border border-white/15">
@@ -428,7 +459,7 @@ const CREATIVE_PRODUCTION_CARDS = [
       <>
         <div className="flex justify-between items-center opacity-45">
           <span className="text-[7.5px] font-mono tracking-[0.24em] text-neutral-800 uppercase">EDITING</span>
-          <span className="text-[7.5px] font-mono tracking-[0.2em] text-neutral-800">04</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-neutral-800">05</span>
         </div>
         <div className="my-auto flex flex-col gap-2.5">
           <div className="grid grid-cols-3 gap-1.5" aria-hidden="true">
@@ -477,7 +508,7 @@ const CREATIVE_PRODUCTION_CARDS = [
       <>
         <div className="flex justify-between items-center opacity-45">
           <span className="text-[7.5px] font-mono tracking-[0.24em] text-neutral-800 uppercase">MOTION</span>
-          <span className="text-[7.5px] font-mono tracking-[0.2em] text-neutral-800">05</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-neutral-800">06</span>
         </div>
         <div className="my-auto text-center space-y-2">
           <span
@@ -499,6 +530,34 @@ const CREATIVE_PRODUCTION_CARDS = [
         </div>
         <div className="text-center opacity-40">
           <span className="text-[6.5px] font-mono tracking-[0.24em] text-neutral-800 uppercase">Creative Adaptations</span>
+        </div>
+      </>
+    ),
+  },
+  {
+    key: "creative-direction",
+    className: "bg-[#141416] p-5 border border-white/[0.08]",
+    render: () => (
+      <>
+        <div className="flex justify-between items-center">
+          <span className="text-[7.5px] font-mono tracking-[0.24em] text-white/50 uppercase">DIRECTION</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-white/50">07</span>
+        </div>
+        <div className="my-auto text-center">
+          <span
+            className="text-[68px] sm:text-[78px] xl:text-[86px] text-white/70 leading-none tracking-tight font-normal block select-none"
+            style={{ fontFamily: "var(--font-serif), Playfair Display, Georgia, serif" }}
+          >
+            Cd
+          </span>
+        </div>
+        <div className="text-center flex flex-col gap-1 pb-0.5">
+          <span className="text-[7.5px] sm:text-[8px] font-mono tracking-[0.28em] text-white/80 uppercase font-medium">
+            CREATIVE DIRECTION
+          </span>
+          <span className="text-[6.5px] sm:text-[7px] font-mono tracking-[0.28em] text-white/40 uppercase">
+            VISUAL STORYTELLING
+          </span>
         </div>
       </>
     ),
