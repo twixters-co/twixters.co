@@ -436,7 +436,7 @@ export function Expertise() {
               <div className="select-none flex flex-col max-w-[340px] min-w-0">
                 {/* Badge */}
                 <div className="flex items-center gap-3 mb-2 sm:mb-2.5">
-                  <span className="text-[12px] font-mono tracking-widest text-neutral-400 uppercase">
+                  <span className="text-[12px] font-mono tracking-widest text-ink-muted uppercase tabular-nums">
                     01
                   </span>
                   <div className="w-8 h-px bg-neutral-300/80" />
@@ -747,7 +747,7 @@ export function Expertise() {
               <div className="select-none flex flex-col max-w-[340px] min-w-0">
                 {/* Badge */}
                 <div className="flex items-center gap-3 mb-2 sm:mb-2.5">
-                  <span className="text-[12px] font-mono tracking-widest text-neutral-400 uppercase">
+                  <span className="text-[12px] font-mono tracking-widest text-ink-muted uppercase tabular-nums">
                     02
                   </span>
                   <div className="w-8 h-px bg-neutral-300/80" />
