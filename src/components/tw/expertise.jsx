@@ -551,7 +551,7 @@ function EditorialDeckBlock({
           {titleLines[1]}
         </h3>
 
-        {/* Services with row breathing room, dot indicator & depth-of-field blur matching 01/02 */}
+        {/* Services with row breathing room, dot indicator & crisp opacity state */}
         <ul aria-labelledby={id} className="flex flex-col gap-2 select-none sm:gap-3 xl:gap-3.5">
           {services.map((service, i) => {
             const isActive = i === active;
@@ -563,8 +563,8 @@ function EditorialDeckBlock({
                   onClick={() => handleSelect(i)}
                   className="group flex w-full cursor-pointer items-start gap-2 py-0.5 text-left transition-all duration-300 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink sm:gap-3 sm:py-1"
                   style={{
-                    opacity: isActive ? 1 : 0.35,
-                    filter: isActive ? "blur(0px)" : "blur(1.8px)",
+                    opacity: isActive ? 1 : 0.25,
+                    filter: isActive ? "blur(0px)" : "blur(0.6px)",
                     transform: isActive ? "translateX(2px)" : "translateX(0px)",
                   }}
                 >
@@ -1013,8 +1013,8 @@ export function Expertise() {
                         onClick={() => handleSelectLeft(i)}
                         className="group flex items-center gap-2 sm:gap-3 cursor-pointer py-0.5 sm:py-1 transition-all duration-300 ease-out"
                         style={{
-                          opacity: isActive ? 1 : 0.35,
-                          filter: isActive ? "blur(0px)" : "blur(1.8px)",
+                          opacity: isActive ? 1 : 0.25,
+                          filter: isActive ? "blur(0px)" : "blur(0.6px)",
                           transform: isActive ? "translateX(2px)" : "translateX(0px)",
                         }}
                       >
@@ -1324,8 +1324,8 @@ export function Expertise() {
                         onClick={() => handleSelectRight(i)}
                         className="group flex items-center gap-2 sm:gap-3 cursor-pointer py-0.5 sm:py-1 transition-all duration-300 ease-out"
                         style={{
-                          opacity: isActive ? 1 : 0.35,
-                          filter: isActive ? "blur(0px)" : "blur(1.8px)",
+                          opacity: isActive ? 1 : 0.25,
+                          filter: isActive ? "blur(0px)" : "blur(0.6px)",
                           transform: isActive ? "translateX(2px)" : "translateX(0px)",
                         }}
                       >
