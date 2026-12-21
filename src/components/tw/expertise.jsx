@@ -22,6 +22,91 @@ const ADVERTISING_SERVICES = [
   "Festival & Event Promotions",
 ];
 
+const DIGITAL_MARKETING_SERVICES = [
+  "Social media strategy, planning and account management.",
+  "Content calendars, publishing and community engagement.",
+  "Meta Ads — Facebook and Instagram.",
+  "Google Ads — Search, Display and YouTube.",
+  "LinkedIn Ads and emerging ChatGPT / OpenAI advertising opportunities, subject to platform availability.",
+];
+
+const CREATIVE_PRODUCTION_SERVICES = [
+  "Product, brand and commercial photoshoots.",
+  "AI-generated product and campaign shoots.",
+  "Videography and promotional video production.",
+  "Video editing, reels and short-form content.",
+  "Motion graphics and creative adaptations.",
+];
+
+// Shared 3-card asymmetric 3D deck transform mirroring Branding (left) & Advertising (right)
+function getDeckCardStyle(index, activeIndex, count, side) {
+  let diff = index - activeIndex;
+  const half = Math.floor(count / 2);
+  if (diff > half) diff -= count;
+  if (diff < -half) diff += count;
+
+  const isCenter = diff === 0;
+  const absDiff = Math.abs(diff);
+
+  if (absDiff > 1) {
+    return {
+      transform: `rotateY(${diff > 0 ? -16 : 16}deg) translate3d(${diff > 0 ? 95 : -95}px, 0, -80px) scale(0.65)`,
+      opacity: 0,
+      pointerEvents: "none",
+      zIndex: 0,
+      transition: "transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.35s ease",
+    };
+  }
+
+  const isLeft = side === "left";
+  let translateX = 0;
+  let translateY = 0;
+  let translateZ = 48;
+  let rotateY = isLeft ? 4 : -4;
+  let rotateZ = isLeft ? -0.6 : 0.6;
+  let scale = 0.98;
+  let opacity = 1.0;
+  let zIndex = 30;
+
+  if (diff === 0) {
+    translateX = isLeft ? 5 : -5;
+    translateY = 8;
+  } else if (diff === -1) {
+    translateX = isLeft ? -58 : -56;
+    translateY = isLeft ? -12 : -4;
+    translateZ = isLeft ? -22 : -20;
+    rotateY = 10;
+    rotateZ = isLeft ? -1.5 : -1.2;
+    scale = isLeft ? 0.91 : 0.9;
+    opacity = isLeft ? 0.88 : 0.86;
+    zIndex = isLeft ? 20 : 18;
+  } else {
+    translateX = isLeft ? 56 : 58;
+    translateY = isLeft ? -4 : -12;
+    translateZ = isLeft ? -20 : -22;
+    rotateY = -10;
+    rotateZ = isLeft ? 1.2 : 1.5;
+    scale = isLeft ? 0.9 : 0.91;
+    opacity = isLeft ? 0.86 : 0.88;
+    zIndex = isLeft ? 18 : 20;
+  }
+
+  const activeShadow = isLeft
+    ? "-16px 24px 48px -10px rgba(0,0,0,0.32), -6px 12px 24px -6px rgba(0,0,0,0.18)"
+    : "-18px 24px 50px -10px rgba(0,0,0,0.35), -8px 14px 26px -6px rgba(0,0,0,0.2)";
+
+  return {
+    transform: `rotateY(${rotateY}deg) rotateZ(${rotateZ}deg) translate3d(${translateX}px, ${translateY}px, ${translateZ}px) scale(${scale})`,
+    opacity,
+    zIndex,
+    pointerEvents: "auto",
+    cursor: "pointer",
+    transition: "transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1), opacity 0.4s ease, box-shadow 0.4s ease",
+    boxShadow: isCenter ? activeShadow : "-8px 14px 26px rgba(0,0,0,0.12)",
+  };
+}
+
+
 const ADDITIONAL_SERVICE_CATEGORIES = [
   {
     number: "03",
