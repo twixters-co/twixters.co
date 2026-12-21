@@ -23,11 +23,13 @@ const ADVERTISING_SERVICES = [
 ];
 
 const DIGITAL_MARKETING_SERVICES = [
-  "Social media strategy, planning and account management.",
-  "Content calendars, publishing and community engagement.",
-  "Meta Ads — Facebook and Instagram.",
-  "Google Ads — Search, Display and YouTube.",
-  "LinkedIn Ads and emerging ChatGPT / OpenAI advertising opportunities, subject to platform availability.",
+  "Social Strategy",
+  "Content Planning",
+  "Account Management",
+  "Meta Ads",
+  "Google Ads",
+  "LinkedIn Ads",
+  "Campaign Analytics",
 ];
 
 const CREATIVE_PRODUCTION_SERVICES = [
@@ -125,7 +127,7 @@ const DIGITAL_MARKETING_CARDS = [
             <div className="h-7 rounded-[4px] bg-white/[0.08] border border-white/10" />
           </div>
           <span className="text-[12px] sm:text-[13px] font-medium text-white/90 tracking-tight leading-tight">
-            Strategy &amp; Account<br />Management
+            Social<br />Strategy
           </span>
         </div>
         <div className="text-center opacity-40">
@@ -156,11 +158,44 @@ const DIGITAL_MARKETING_CARDS = [
             ))}
           </div>
           <span className="block pt-1 text-[8px] font-medium text-neutral-700 tracking-tight">
-            Publishing &amp; Community
+            Content Planning
           </span>
         </div>
         <div className="text-center opacity-45">
           <span className="text-[6.5px] font-mono tracking-[0.24em] text-neutral-800 uppercase">Editorial Cadence</span>
+        </div>
+      </>
+    ),
+  },
+  {
+    key: "account-management",
+    className: "bg-[#f7f5f0] p-5 border border-black/[0.07]",
+    render: () => (
+      <>
+        <div className="flex justify-between items-center opacity-45">
+          <span className="text-[7.5px] font-mono tracking-[0.24em] text-neutral-800 uppercase">ACCOUNTS</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-neutral-800">03</span>
+        </div>
+        <div className="my-auto space-y-2.5">
+          <div className="rounded-[8px] bg-white border border-neutral-200/80 p-3 space-y-2" aria-hidden="true">
+            <div className="flex items-center gap-2">
+              <span className="size-5 rounded-full bg-neutral-900 shrink-0" />
+              <div className="space-y-1 flex-1">
+                <div className="h-1.5 w-12 rounded-full bg-neutral-800" />
+                <div className="h-1 w-8 rounded-full bg-neutral-300" />
+              </div>
+            </div>
+            <div className="space-y-1.5 pt-0.5">
+              <div className="h-1 w-full rounded-full bg-neutral-200" />
+              <div className="h-1 w-3/4 rounded-full bg-neutral-200" />
+            </div>
+          </div>
+          <span className="block text-center text-[11px] font-medium text-neutral-800 tracking-tight">
+            Account Management
+          </span>
+        </div>
+        <div className="text-center opacity-40">
+          <span className="text-[6.5px] font-mono tracking-[0.24em] text-neutral-800 uppercase">Daily Presence</span>
         </div>
       </>
     ),
@@ -172,7 +207,7 @@ const DIGITAL_MARKETING_CARDS = [
       <>
         <div className="flex justify-between items-center px-1 opacity-50">
           <span className="text-[7.5px] font-mono tracking-[0.24em] text-white uppercase">META ADS</span>
-          <span className="text-[7.5px] font-mono tracking-[0.2em] text-white">03</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-white">04</span>
         </div>
         <div className="my-auto flex flex-col gap-2">
           <div className="flex items-center gap-1.5 px-0.5" aria-hidden="true">
@@ -207,7 +242,7 @@ const DIGITAL_MARKETING_CARDS = [
       <>
         <div className="flex justify-between items-center opacity-45">
           <span className="text-[7.5px] font-mono tracking-[0.24em] text-neutral-800 uppercase">GOOGLE ADS</span>
-          <span className="text-[7.5px] font-mono tracking-[0.2em] text-neutral-800">04</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-neutral-800">05</span>
         </div>
         <div className="my-auto space-y-2.5">
           <div className="rounded-[7px] bg-white border border-neutral-200/90 p-2.5 space-y-1.5" aria-hidden="true">
@@ -230,27 +265,60 @@ const DIGITAL_MARKETING_CARDS = [
     ),
   },
   {
-    key: "linkedin-openai",
+    key: "linkedin-ads",
     className: "bg-[#161619] p-5 border border-white/[0.08]",
     render: () => (
       <>
         <div className="flex justify-between items-center opacity-40">
-          <span className="text-[7.5px] font-mono tracking-[0.24em] text-white uppercase">CHANNELS</span>
-          <span className="text-[7.5px] font-mono tracking-[0.2em] text-white">05</span>
+          <span className="text-[7.5px] font-mono tracking-[0.24em] text-white uppercase">LINKEDIN</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-white">06</span>
         </div>
         <div className="my-auto text-center space-y-2">
           <span
-            className="block text-[26px] sm:text-[30px] leading-[0.95] text-white/90 tracking-[-0.02em]"
+            className="block text-[28px] sm:text-[32px] leading-[0.95] text-white/90 tracking-[-0.02em]"
             style={{ fontFamily: "var(--font-serif)", fontStyle: "italic" }}
           >
-            LinkedIn &amp;<br />OpenAI Ads
+            LinkedIn<br />Ads
           </span>
           <span className="inline-block rounded-full border border-white/20 px-2.5 py-0.5 text-[6.5px] font-mono tracking-[0.16em] text-white/60 uppercase">
-            Platform Availability
+            B2B Targeting
           </span>
         </div>
         <div className="text-center opacity-40">
-          <span className="text-[6.5px] font-mono tracking-[0.26em] text-white uppercase">Emerging Media</span>
+          <span className="text-[6.5px] font-mono tracking-[0.26em] text-white uppercase">Decision Makers</span>
+        </div>
+      </>
+    ),
+  },
+  {
+    key: "campaign-analytics",
+    className: "bg-[#141416] p-5 border border-white/[0.08]",
+    render: () => (
+      <>
+        <div className="flex justify-between items-center opacity-40">
+          <span className="text-[7.5px] font-mono tracking-[0.24em] text-white uppercase">ANALYTICS</span>
+          <span className="text-[7.5px] font-mono tracking-[0.2em] text-white">07</span>
+        </div>
+        <div className="my-auto flex flex-col gap-3">
+          <svg
+            viewBox="0 0 140 60"
+            fill="none"
+            className="w-full h-14 text-white/80"
+            aria-hidden="true"
+          >
+            <line x1="6" y1="54" x2="134" y2="54" stroke="currentColor" strokeOpacity="0.2" strokeWidth="1" />
+            <rect x="14" y="34" width="12" height="20" rx="2" fill="currentColor" fillOpacity="0.25" />
+            <rect x="38" y="26" width="12" height="28" rx="2" fill="currentColor" fillOpacity="0.4" />
+            <rect x="62" y="30" width="12" height="24" rx="2" fill="currentColor" fillOpacity="0.32" />
+            <rect x="86" y="18" width="12" height="36" rx="2" fill="currentColor" fillOpacity="0.58" />
+            <rect x="110" y="10" width="12" height="44" rx="2" fill="currentColor" fillOpacity="0.88" />
+          </svg>
+          <span className="text-center text-[12px] sm:text-[13px] font-medium text-white/90 tracking-tight leading-tight">
+            Campaign<br />Analytics
+          </span>
+        </div>
+        <div className="text-center opacity-40">
+          <span className="text-[6.5px] font-mono tracking-[0.26em] text-white uppercase">Reporting &amp; Insights</span>
         </div>
       </>
     ),
