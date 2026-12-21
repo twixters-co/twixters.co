@@ -491,18 +491,6 @@ export function Services() {
           font-weight: 400;
         }
 
-        @keyframes marquee-drift-left {
-          0% {
-            transform: translate3d(0, 0, 0);
-          }
-          100% {
-            transform: translate3d(-50%, 0, 0);
-          }
-        }
-        .animate-marquee-left {
-          animation: marquee-drift-left 35s linear infinite;
-        }
-
         /* Directional idle float animations along the reference arrows */
         @keyframes float-tl {
           0%, 100% { translate: 0px 0px; }
