@@ -952,11 +952,11 @@ export function Expertise() {
     <section
       id="expertise"
       ref={sectionRef}
-      aria-label="What we design"
+      aria-label="Our Services"
       className="relative w-full min-h-screen flex flex-col justify-between overflow-hidden px-4 xs:px-5 sm:px-8 lg:px-14 xl:px-20 2xl:px-24 pt-14 sm:pt-16 lg:pt-12 pb-7 lg:pb-8 select-text"
     >
       <div className="mx-auto w-full max-w-[1540px] flex-1 flex flex-col justify-between">
-        {/* ─── 1. TOP HEADER ROW: ────────  What we design  ──────── ─── */}
+        {/* ─── 1. TOP HEADER ROW: ────────  Our Services  ──────── ─── */}
         <div className="relative flex items-center justify-center select-none shrink-0 pt-3 pb-8 sm:pb-10 lg:pb-12">
           <div className="flex items-center justify-center gap-5 sm:gap-7 flex-1 max-w-[480px]">
             <div className="h-px flex-1 bg-neutral-300/80" />
@@ -964,7 +964,7 @@ export function Expertise() {
               className="text-[23px] sm:text-[27px] lg:text-[29px] text-neutral-800 tracking-[0.015em] select-none whitespace-nowrap"
               style={{ fontFamily: "var(--font-serif)", fontStyle: "italic" }}
             >
-              What we design
+              Our Services
             </h2>
             <div className="h-px flex-1 bg-neutral-300/80" />
           </div>
